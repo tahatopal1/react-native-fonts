@@ -1,11 +1,22 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from "react-native";
+import { useFonts } from "expo-font";
+import AppLoading from "expo-app-loading";
+import TextItem from "./components/TextItem";
 
 export default function App() {
+  const [fontsLoaded] = useFonts({
+    asimovian: require("./assets/fonts/Asimovian-Regular.ttf"),
+    ubuntu: require("./assets/fonts/Ubuntu-Regular.ttf"),
+  });
+
+  if (!fontsLoaded) {
+    return <AppLoading />;
+  }
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <TextItem fontFam="asimovian">Asimovian</TextItem>
+      <TextItem fontFam="ubuntu">Ubuntu</TextItem>
     </View>
   );
 }
@@ -13,8 +24,10 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    alignItems: "center",
+    paddingTop: 72,
+    paddingHorizontal: 24,
+    gap: 24,
   },
 });
